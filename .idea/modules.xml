@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/AplicacionDeBusqueda.iml" filepath="$PROJECT_DIR$/AplicacionDeBusqueda.iml" />
+      <module fileurl="file://$PROJECT_DIR$/DragonBall-API-Alura.iml" filepath="$PROJECT_DIR$/DragonBall-API-Alura.iml" />
     </modules>
   </component>
 </project>
