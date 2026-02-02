@@ -1,16 +1,44 @@
 package com.edgar.dragonballapi.Prinicpal;
+import com.edgar.dragonballapi.API.Conexion;
+import com.edgar.dragonballapi.Busqueda.BucarPorID;
+import com.edgar.dragonballapi.Busqueda.BuscarPorFiltro;
+import com.edgar.dragonballapi.Personaje.Personaje;
+import com.edgar.dragonballapi.Personaje.PersonajeDB;
+import com.google.gson.FieldNamingPolicy;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, InterruptedException {
 
         Scanner entrada = new Scanner(System.in);
         int Opcion;
 
 
+        var BuscarporID = new BucarPorID();
+        var BuscarPorFiltro = new BuscarPorFiltro();
+        var Conexion = new Conexion();
+        var Personaje = new Personaje();
+
+        String json = Conexion.getJson();
+
+        Gson gson = new GsonBuilder()
+                .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE)
+                .setPrettyPrinting()
+                .create();
+
+        PersonajeDB personajeDB = gson.fromJson(json, PersonajeDB.class);
+
+
+
         do {
+
+            Conexion.ConexionHTTP();
+
             System.out.println("------------------------------------------");
             System.out.println("  Bienvenido a la DataBase de Dragon Ball ");
             System.out.println("------------------------------------------");
@@ -28,13 +56,29 @@ public class Main {
 
                 case 1:
 
+                    // guardamos en el String id el retorno del id pero del metodo de BuscarPorID
+                    String id = BuscarporID.buscarPoridPersonaje();
+                    // Usamos el set de la variable dato de Conexion para poner ID que sale del metodo anterior
+                    Conexion.setDato(id);
+
                     break;
 
                 case 2:
 
+                    // guardamos en el String id el retorno del nombre pero del metodo de BuscarPorID
+                    String nombre = BuscarPorFiltro.buscarPorNombre();
+                    // Usamos el set de la variable dato de Conexion para poner ID que sale del metodo anterior
+                    Conexion.setDato(nombre);
+                    System.out.println(personajeDB);
+
                     break;
 
-                case 4:
+                case 3:
+
+                    // guardamos en el String id el retorno de la raza pero del metodo de BuscarPorID
+                    String raza = BuscarPorFiltro.buscarPorRaza();
+                    // Usamos el set de la variable dato de Conexion para poner ID que sale del metodo anterior
+                    Conexion.setDato(raza);
 
                     break;
 

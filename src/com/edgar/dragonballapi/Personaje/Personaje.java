@@ -1,7 +1,13 @@
 package com.edgar.dragonballapi.Personaje;
 
+import com.google.gson.annotations.SerializedName;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Personaje {
 
+    @SerializedName("name")
     private String nombre;
     private int ki;
     private int maxki;
@@ -36,5 +42,12 @@ public class Personaje {
 
     public String getAfiliacion() {
         return afiliacion;
+    }
+
+    @Override
+    public String toString() {
+        return "Personaje{" +
+                "nombre='" + nombre +
+                '}';
     }
 }

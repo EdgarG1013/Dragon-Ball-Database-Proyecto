@@ -1,6 +1,6 @@
 package com.edgar.dragonballapi.Personaje;
 
-public class Planeta extends Personaje {
+public class Planeta {
 
     private String nombreplaneta;
     private String estaDestruido;
