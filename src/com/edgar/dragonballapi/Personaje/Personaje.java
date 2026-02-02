@@ -7,7 +7,6 @@ import java.util.List;
 
 public class Personaje {
 
-    @SerializedName("name")
     private String nombre;
     private int ki;
     private int maxki;
@@ -15,6 +14,21 @@ public class Personaje {
     private String genero;
     private String descripcion;
     private String afiliacion;
+
+    public Personaje(PersonajeDB personajeDB) {
+
+        this.nombre = personajeDB.name();
+        this.ki = Integer.parseInt(personajeDB.ki());
+        this.maxki = Integer.parseInt(personajeDB.maxKi());
+        this.raza = personajeDB.race();
+        this.genero = personajeDB.gender();
+        this.descripcion = personajeDB.description();
+        this.afiliacion = personajeDB.affiliation();
+    }
+
+    public Personaje() {
+
+    }
 
     public String getNombre() {
         return nombre;
@@ -47,7 +61,13 @@ public class Personaje {
     @Override
     public String toString() {
         return "Personaje{" +
-                "nombre='" + nombre +
+                "nombre='" + nombre + '\'' +
+                ", ki=" + ki +
+                ", maxki=" + maxki +
+                ", raza='" + raza + '\'' +
+                ", genero='" + genero + '\'' +
+                ", descripcion='" + descripcion + '\'' +
+                ", afiliacion='" + afiliacion + '\'' +
                 '}';
     }
 }

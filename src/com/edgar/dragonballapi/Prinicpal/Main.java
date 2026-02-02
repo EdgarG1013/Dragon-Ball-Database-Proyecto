@@ -32,6 +32,7 @@ public class Main {
                 .create();
 
         PersonajeDB personajeDB = gson.fromJson(json, PersonajeDB.class);
+        Personaje miPersonajeDB = new Personaje(personajeDB);
 
 
 
@@ -69,7 +70,6 @@ public class Main {
                     String nombre = BuscarPorFiltro.buscarPorNombre();
                     // Usamos el set de la variable dato de Conexion para poner ID que sale del metodo anterior
                     Conexion.setDato(nombre);
-                    System.out.println(personajeDB);
 
                     break;
 
